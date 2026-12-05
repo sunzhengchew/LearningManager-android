@@ -4,8 +4,7 @@ import java.util.concurrent.atomic.AtomicLong
 
 class LearnMemStore {
     private val subjects = ArrayList<SubjectModel>()
-    private val assignments = ArrayList<AssignmentModel>()
-    private val exams = ArrayList<ExamModel>()
+    private val tasks = ArrayList<TaskModel>()
     private val lastId = AtomicLong(0L)
 
     //Subject CRUD
@@ -44,84 +43,41 @@ class LearnMemStore {
 
 
     //Assignment CRUD
-    fun findAllAssignments(): List<AssignmentModel> {
-        return assignments
+
+    fun createTask(task: TaskModel) {
+        task.id = lastId.incrementAndGet()
+        tasks.add(task)
     }
 
-    fun createAssignment(assignment: AssignmentModel) {
-        assignment.id = lastId.incrementAndGet()
-        assignments.add(assignment)
-    }
-
-    fun updateAssignment(assignment: AssignmentModel): Boolean {
-        val foundAssignment = findOneAssignment(assignment.id)
-        return if (foundAssignment != null) {
-            foundAssignment.title = assignment.title
-            foundAssignment.deadline = assignment.deadline
-            foundAssignment.description = assignment.description
-            foundAssignment.status = assignment.status
+    fun updateTask(task: TaskModel): Boolean {
+        val foundTask = findOneTask(task.id)
+        return if (foundTask != null) {
+            foundTask.title = task.title
+            foundTask.deadline = task.deadline
+            foundTask.description = task.description
+            foundTask.type = task.type
+            foundTask.status = task.status
             true
         } else {
             false
         }
     }
 
-    fun deleteAssignment(id: Long): Boolean {
-        val foundAssignment = findOneAssignment(id)
-        return if (foundAssignment != null) {
-            assignments.remove(foundAssignment)
+    fun deleteTask(id: Long): Boolean {
+        val foundTask = findOneTask(id)
+        return if (foundTask != null) {
+            tasks.remove(foundTask)
             true
         } else {
             false
         }
     }
 
-    fun findOneAssignment(id: Long): AssignmentModel? {
-        return assignments.find { p -> p.id == id }
+    fun findOneTask(id: Long): TaskModel? {
+        return tasks.find { p -> p.id == id }
     }
 
-    fun findAssignmentsBySubject(subjectId: Long): List<AssignmentModel> {
-        return assignments.filter { it.subjectId == subjectId }
-    }
-    // Exam CRUD
-    fun findAllExams(): List<ExamModel> {
-        return exams
-    }
-
-    fun createExam(exam: ExamModel) {
-        exam.id = lastId.incrementAndGet()
-        exams.add(exam)
-    }
-
-    fun updateExam(exam: ExamModel): Boolean {
-        val foundExam = findOneExam(exam.id)
-        return if (foundExam != null) {
-            foundExam.subjectId = exam.subjectId
-            foundExam.title = exam.title
-            foundExam.date = exam.date
-            foundExam.time = exam.time
-            foundExam.location = exam.location
-            true
-        } else {
-            false
-        }
-    }
-
-    fun deleteExam(id: Long): Boolean {
-        val foundExam = findOneExam(id)
-        return if (foundExam != null) {
-            exams.remove(foundExam)
-            true
-        } else {
-            false
-        }
-    }
-
-    fun findOneExam(id: Long): ExamModel? {
-        return exams.find { exam -> exam.id == id }
-    }
-
-    fun findExamsBySubject(subjectId: Long): List<ExamModel> {
-        return exams.filter { it.subjectId == subjectId }
+    fun findTasksBySubject(subjectId: Long): List<TaskModel> {
+        return tasks.filter { it.subjectId == subjectId }
     }
 }
