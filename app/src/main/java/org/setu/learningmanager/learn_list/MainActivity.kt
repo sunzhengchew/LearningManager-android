@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
 import org.setu.learningmanager.subject.SubjectAddEditActivity
 import org.setu.learningmanager.subject.SubjectListActivity
@@ -18,11 +19,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-
-        supportActionBar?.apply {
-            title = "Assignment"
-            setDisplayHomeAsUpEnabled(true)
-        }
 
         val root = findViewById<View>(R.id.main)
 
@@ -62,5 +58,6 @@ class MainActivity : AppCompatActivity() {
                 Intent(this, SubjectAddEditActivity::class.java)
             )
         }
+        AppData.initialize(this)
     }
 }

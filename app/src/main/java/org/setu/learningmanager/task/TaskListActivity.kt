@@ -80,6 +80,7 @@ class TaskListActivity : AppCompatActivity() {
             .setOnClickListener {
                 finish()
             }
+        AppData.initialize(this)
     }
 
     override fun onResume() {

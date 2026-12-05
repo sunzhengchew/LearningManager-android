@@ -1,22 +1,36 @@
 package org.setu.learningmanager.models
-
+import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
+import java.io.File
 import java.util.concurrent.atomic.AtomicLong
 
-class LearnMemStore {
+class LearnMemStore(private val subjectFile: File,
+                    private val taskFile: File) {
     private val subjects = ArrayList<SubjectModel>()
     private val tasks = ArrayList<TaskModel>()
     private val lastId = AtomicLong(0L)
+
+
+    private val gson = GsonBuilder()
+        .setPrettyPrinting()
+        .create()
+
+    init {
+        load()
+    }
 
     //Subject CRUD
     fun createSubject(subject: SubjectModel) {
         subject.id = lastId.incrementAndGet()
         subjects.add(subject)
+        save()
     }
 
     fun updateSubject(subject: SubjectModel): Boolean {
         val foundSubject = findOneSubject(subject.id)
         return if (foundSubject != null) {
             foundSubject.name = subject.name
+            save()
             true
         } else {
             false
@@ -27,6 +41,7 @@ class LearnMemStore {
         val foundSubject = findOneSubject(id)
         return if (foundSubject != null) {
             subjects.remove(foundSubject)
+            save()
             true
         } else {
             false
@@ -47,6 +62,7 @@ class LearnMemStore {
     fun createTask(task: TaskModel) {
         task.id = lastId.incrementAndGet()
         tasks.add(task)
+        save()
     }
 
     fun updateTask(task: TaskModel): Boolean {
@@ -57,6 +73,7 @@ class LearnMemStore {
             foundTask.description = task.description
             foundTask.type = task.type
             foundTask.status = task.status
+            save()
             true
         } else {
             false
@@ -67,6 +84,7 @@ class LearnMemStore {
         val foundTask = findOneTask(id)
         return if (foundTask != null) {
             tasks.remove(foundTask)
+            save()
             true
         } else {
             false
@@ -80,4 +98,40 @@ class LearnMemStore {
     fun findTasksBySubject(subjectId: Long): List<TaskModel> {
         return tasks.filter { it.subjectId == subjectId }
     }
+
+    private fun save() {
+        subjectFile.parentFile?.mkdirs()
+        subjectFile.writeText(gson.toJson(subjects))
+
+        taskFile.parentFile?.mkdirs()
+        taskFile.writeText(gson.toJson(tasks))
+    }
+
+    private fun load() {
+        if (subjectFile.exists()) {
+            val type = object : TypeToken<ArrayList<SubjectModel>>() {}.type
+
+            val loaded: ArrayList<SubjectModel> =
+                gson.fromJson(subjectFile.readText(), type) ?: arrayListOf()
+
+            subjects.clear()
+            subjects.addAll(loaded)
+        }
+
+        if (taskFile.exists()) {
+            val type = object : TypeToken<ArrayList<TaskModel>>() {}.type
+
+            val loaded: ArrayList<TaskModel> =
+                gson.fromJson(taskFile.readText(), type) ?: arrayListOf()
+
+            tasks.clear()
+            tasks.addAll(loaded)
+        }
+
+        val highestSubjectId = subjects.maxOfOrNull { it.id } ?: 0L
+        val highestTaskId = tasks.maxOfOrNull { it.id } ?: 0L
+
+        lastId.set(maxOf(highestSubjectId, highestTaskId))
+    }
+
 }
