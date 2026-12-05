@@ -30,11 +30,11 @@
         </activity>
 
         <activity
-            android:name=".assignment.AssignmentListActivity"
+            android:name=".task.TaskListActivity"
             android:exported="false" />
 
         <activity
-            android:name=".assignment.AssignmentAddEditActivity"
+            android:name=".task.TaskAddEditActivity"
             android:exported="false" />
 
     </application>

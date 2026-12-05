@@ -14,10 +14,10 @@
             android:id="@+id/formTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawableStart="@drawable/ic_assignment2"
+            android:drawableStart="@drawable/ic_task2"
             android:drawablePadding="12dp"
             android:gravity="center_vertical"
-            android:text="Add Assignment"
+            android:text="Add Task"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -26,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:hint="Assignment title"
+            android:hint="Task title"
             android:inputType="textCapSentences"
             android:maxLines="1"
             android:minHeight="48dp" />
@@ -34,7 +34,7 @@
         <EditText
             android:id="@+id/descriptionInput"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="53dp"
             android:layout_marginTop="16dp"
             android:gravity="top|start"
             android:hint="Description"
@@ -67,6 +67,22 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:labelFor="@id/statusSpinner"
+            android:text="Task Type"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/taskSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:entries="@array/task_type_options"
+            android:spinnerMode="dropdown" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:labelFor="@id/statusSpinner"
             android:text="Status"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -75,7 +91,7 @@
             android:id="@+id/statusSpinner"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:entries="@array/assignment_status_options"
+            android:entries="@array/task_status_options"
             android:spinnerMode="dropdown" />
 
         <Button
@@ -83,7 +99,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Save Assignment" />
+            android:text="Save Task" />
 
         <Button
             android:id="@+id/cancelButton"

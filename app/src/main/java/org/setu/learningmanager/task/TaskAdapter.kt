@@ -1,4 +1,4 @@
-package org.setu.learningmanager.assignment
+package org.setu.learningmanager.task
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -8,16 +8,16 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.learningmanager.R
-import org.setu.learningmanager.models.AssignmentModel
+import org.setu.learningmanager.models.TaskModel
 
-class AssignmentAdapter(
-    private var assignments: List<AssignmentModel>,
-    private val onEdit: (AssignmentModel) -> Unit,
-    private val onDelete: (AssignmentModel) -> Unit,
+class TaskAdapter(
+    private var tasks: List<TaskModel>,
+    private val onEdit: (TaskModel) -> Unit,
+    private val onDelete: (TaskModel) -> Unit,
     private val doneListener: DoneListener,
-) : RecyclerView.Adapter<AssignmentAdapter.AssignmentViewHolder>() {
+) : RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
 
-    class AssignmentViewHolder(itemView: View) :
+    class TaskViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
 
         val titleText: TextView =
@@ -29,6 +29,8 @@ class AssignmentAdapter(
 
         val statusText: TextView = itemView.findViewById(R.id.statusText)
 
+        val typeText: TextView = itemView.findViewById(R.id.typeText)
+
         val editButton: ImageButton =
             itemView.findViewById(R.id.editButton)
 
@@ -39,54 +41,56 @@ class AssignmentAdapter(
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): AssignmentViewHolder {
+    ): TaskViewHolder {
 
         val view = LayoutInflater.from(parent.context)
             .inflate(
-                R.layout.item_placed_assignment,
+                R.layout.item_placed_task,
                 parent,
                 false
             )
 
-        return AssignmentViewHolder(view)
+        return TaskViewHolder(view)
     }
 
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(
-        holder: AssignmentViewHolder,
+        holder: TaskViewHolder,
         position: Int
     ) {
 
-        val assignment = assignments[position]
+        val task = tasks[position]
 
-        holder.titleText.text = assignment.title
+        holder.titleText.text = task.title
 
-        holder.descriptionInput.text = assignment.description
+        holder.descriptionInput.text = task.description
 
-        holder.deadlineText.text = "Due: ${assignment.deadline}"
+        holder.deadlineText.text = "Due: ${task.deadline}"
 
-        holder.statusText.text = assignment.status
+        holder.typeText.text = task.type
+
+        holder.statusText.text = task.status
 
         holder.editButton.setOnClickListener {
-            onEdit(assignment)
+            onEdit(task)
         }
 
         holder.deleteButton.setOnClickListener {
-            onDelete(assignment)
+            onDelete(task)
         }
         holder.itemView.setOnLongClickListener {
-            doneListener.onStatusLongClick(assignment)
+            doneListener.onStatusLongClick(task)
             true
         }
     }
 
     override fun getItemCount(): Int {
-        return assignments.size
+        return tasks.size
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun updateAssignments(newAssignments: List<AssignmentModel>) {
-        assignments = newAssignments
+    fun updateTasks(newTask: List<TaskModel>) {
+        tasks = newTask
         notifyDataSetChanged()
     }
 }

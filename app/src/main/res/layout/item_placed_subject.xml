@@ -31,16 +31,6 @@
         android:orientation="horizontal">
 
         <ImageButton
-            android:id="@+id/examButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="16dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Subject's Exam"
-            android:src="@drawable/ic_exam"
-            tools:ignore="HardcodedText" />
-
-        <ImageButton
             android:id="@+id/assignmentButton"
             android:layout_width="48dp"
             android:layout_height="48dp"

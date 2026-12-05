@@ -9,8 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
-import org.setu.learningmanager.assignment.AssignmentListActivity
 import org.setu.learningmanager.models.SubjectModel
+import org.setu.learningmanager.task.TaskListActivity
 
 class SubjectListActivity : AppCompatActivity() {
 
@@ -41,7 +41,7 @@ class SubjectListActivity : AppCompatActivity() {
             onAssignments = { subject ->
                 val intent = Intent(
                     this,
-                    AssignmentListActivity::class.java
+                    TaskListActivity::class.java
                 )
 
                 intent.putExtra("subjectId", subject.id)

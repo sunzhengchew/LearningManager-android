@@ -1,5 +1,6 @@
-package org.setu.learningmanager.assignment
+package org.setu.learningmanager.task
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
@@ -9,23 +10,23 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import org.setu.learningmanager.subject.SubjectAddEditActivity
 import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
-import org.setu.learningmanager.models.AssignmentModel
+import org.setu.learningmanager.models.TaskModel
 
-class AssignmentListActivity : AppCompatActivity() {
+class TaskListActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
-    private lateinit var adapter: AssignmentAdapter
+    private lateinit var adapter: TaskAdapter
 
     private var subjectId: Long = -1L
 
+    @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_assignment_list)
+        setContentView(R.layout.activity_task_list)
         supportActionBar?.apply {
-            title = "Assignments"
+            title = "Tasks"
             setDisplayHomeAsUpEnabled(true)
         }
         subjectId = intent.getLongExtra("subjectId", -1L)
@@ -41,21 +42,22 @@ class AssignmentListActivity : AppCompatActivity() {
             return
         }
 
-        recyclerView = findViewById(R.id.assignmentRecyclerView)
+        recyclerView = findViewById(R.id.taskRecyclerView)
 
-        adapter = AssignmentAdapter(
-            assignments = AppData.store.findAssignmentsBySubject(subjectId),
+        adapter = TaskAdapter(
+            tasks = AppData.store.findTasksBySubject(subjectId),
 
-            onEdit = { assignment ->
-                editAssignment(assignment)
+            onEdit = { task ->
+                editTask(task)
             },
 
-            onDelete = { assignment ->
-                confirmDelete(assignment)
+            onDelete = { task ->
+                confirmDelete(task)
             },
+
             doneListener = object : DoneListener {
-                override fun onStatusLongClick(assignment: AssignmentModel) {
-                    confirmCompleted(assignment)
+                override fun onStatusLongClick(task: TaskModel) {
+                    confirmCompleted(task)
                 }
             }
         )
@@ -63,18 +65,18 @@ class AssignmentListActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
-        findViewById<ImageButton>(R.id.addAssignmentButton)
+        findViewById<ImageButton>(R.id.addTaskButton)
             .setOnClickListener {
                 val intent = Intent(
                     this,
-                    AssignmentAddEditActivity::class.java
+                    TaskAddEditActivity::class.java
                 )
 
                 intent.putExtra("subjectId", subjectId)
                 startActivity(intent)
             }
 
-        findViewById<Button>(R.id.assignmentReturnButton)
+        findViewById<Button>(R.id.taskReturnButton)
             .setOnClickListener {
                 finish()
             }
@@ -84,59 +86,59 @@ class AssignmentListActivity : AppCompatActivity() {
         super.onResume()
 
         if (::adapter.isInitialized) {
-            refreshAssignments()
+            refreshTasks()
         }
     }
 
-    private fun refreshAssignments() {
-        adapter.updateAssignments(
-            AppData.store.findAssignmentsBySubject(subjectId)
+    private fun refreshTasks() {
+        adapter.updateTasks(
+            AppData.store.findTasksBySubject(subjectId)
         )
     }
 
-    private fun editAssignment(assignment: AssignmentModel) {
+    private fun editTask(task: TaskModel) {
         val intent = Intent(
             this,
-            AssignmentAddEditActivity::class.java
+            TaskAddEditActivity::class.java
         )
 
         intent.putExtra("subjectId", subjectId)
-        intent.putExtra("id", assignment.id)
+        intent.putExtra("id", task.id)
 
         startActivity(intent)
     }
 
-    private fun deleteAssignment(assignment: AssignmentModel) {
-        AppData.store.deleteAssignment(assignment.id)
-        refreshAssignments()
+    private fun deleteTask(task: TaskModel) {
+        AppData.store.deleteTask(task.id)
+        refreshTasks()
     }
 
-    private fun confirmDelete(assignment: AssignmentModel) {
+    private fun confirmDelete(task: TaskModel) {
         AlertDialog.Builder(this)
-            .setTitle("Delete assignment")
-            .setMessage("Delete \"${assignment.title}\"?")
+            .setTitle("Delete task")
+            .setMessage("Delete \"${task.title}\"?")
             .setPositiveButton("Delete") { _, _ ->
-                deleteAssignment(assignment)
+                deleteTask(task)
             }
             .setNegativeButton("Cancel", null)
             .show()
     }
 
-    private fun confirmCompleted(assignment: AssignmentModel) {
+    private fun confirmCompleted(task: TaskModel) {
         AlertDialog.Builder(this)
-            .setTitle("Complete assignment")
-            .setMessage("Mark \"${assignment.title}\" as completed?")
+            .setTitle("Complete task")
+            .setMessage("Mark \"${task.title}\" as completed?")
             .setPositiveButton("Confirm") { _, _ ->
-                val updatedAssignment = assignment.copy(
+                val updatedTask = task.copy(
                     status = "Is completed"
                 )
 
-                if (AppData.store.updateAssignment(updatedAssignment)) {
-                    refreshAssignments()
+                if (AppData.store.updateTask(updatedTask)) {
+                    refreshTasks()
                 } else {
                     Toast.makeText(
                         this,
-                        "Assignment not found",
+                        "Task not found",
                         Toast.LENGTH_SHORT
                     ).show()
                 }

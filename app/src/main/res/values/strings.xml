@@ -1,8 +1,13 @@
 <resources>
     <string name="app_name">LearningManager</string>
-    <string-array name="assignment_status_options">
+    <string-array name="task_status_options">
         <item>Not started</item>
         <item>In progress</item>
         <item>Is completed</item>
+    </string-array>
+    <string-array name="task_type_options">
+        <item>Select a task type</item>
+        <item>Assignment</item>
+        <item>Exam</item>
     </string-array>
 </resources>
