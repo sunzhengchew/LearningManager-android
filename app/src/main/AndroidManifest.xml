@@ -50,6 +50,11 @@
             android:name=".location.StudyLocationAddEditActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".auth.AuthActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>
