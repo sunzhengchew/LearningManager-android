@@ -15,9 +15,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/book"
+            android:fontFamily="@font/nunito"
+            android:textStyle="bold"
             android:text="Add Subject"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textSize="28sp"/>
 
         <EditText
             android:id="@+id/nameInput"

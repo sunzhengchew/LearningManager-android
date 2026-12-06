@@ -13,11 +13,20 @@ import org.setu.learningmanager.R
 import org.setu.learningmanager.subject.SubjectAddEditActivity
 import org.setu.learningmanager.subject.SubjectListActivity
 import org.setu.learningmanager.location.StudyLocationMapActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import android.os.SystemClock //for extend the splash screen time
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val splashStart = SystemClock.elapsedRealtime()
+
+        splashScreen.setKeepOnScreenCondition {
+            SystemClock.elapsedRealtime() - splashStart < 1000L
+        }
+
         setContentView(R.layout.activity_main)
         AppData.initialize(this)
         val root = findViewById<View>(R.id.main)
