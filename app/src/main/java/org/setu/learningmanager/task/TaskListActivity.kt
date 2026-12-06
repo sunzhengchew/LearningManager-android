@@ -75,11 +75,6 @@ class TaskListActivity : AppCompatActivity() {
                 intent.putExtra("subjectId", subjectId)
                 startActivity(intent)
             }
-
-        findViewById<Button>(R.id.taskReturnButton)
-            .setOnClickListener {
-                finish()
-            }
         AppData.initialize(this)
     }
 

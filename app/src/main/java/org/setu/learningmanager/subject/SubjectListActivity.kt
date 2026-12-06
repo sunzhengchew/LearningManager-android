@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -28,6 +29,15 @@ class SubjectListActivity : AppCompatActivity() {
 
         recyclerView = findViewById(R.id.subjectRecyclerView)
 
+        val addSubjectButton =
+            findViewById<ImageButton>(R.id.addSubjectButton)
+
+        addSubjectButton.setOnClickListener {
+            startActivity(
+                Intent(this, SubjectAddEditActivity::class.java)
+            )
+        }
+
         adapter = SubjectAdapter(
             subjects = AppData.store.findAllSubject(),
 
@@ -51,12 +61,6 @@ class SubjectListActivity : AppCompatActivity() {
 
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
-
-        val returnButton = findViewById<Button>(R.id.subjectReturnButton)
-
-        returnButton.setOnClickListener {
-            finish()
-        }
     }
 
     override fun onResume() {

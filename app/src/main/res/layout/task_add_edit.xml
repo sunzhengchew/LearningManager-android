@@ -16,10 +16,11 @@
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/ic_task2"
             android:drawablePadding="12dp"
+            android:fontFamily="@font/nunito"
+            android:textStyle="bold"
             android:gravity="center_vertical"
             android:text="Add Task"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textSize="28sp" />
 
         <EditText
             android:id="@+id/titleInput"

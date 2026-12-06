@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,28 +9,36 @@
     android:padding="16dp"
     tools:context=".learn_list.LearnListActivity">
 
-  <TextView
-      android:id="@+id/subjectTitle"
+  <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:drawableStart="@drawable/book"
-      android:drawablePadding="12dp"
-      android:text="Subject"
-      android:textSize="26sp"
-      android:textStyle="bold"
-      tools:ignore="HardcodedText,UseCompatTextViewDrawableXml" />
+      android:orientation="horizontal"
+      android:gravity="center_vertical">
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:drawableStart="@drawable/book"
+        android:drawablePadding="12dp"
+        android:text="Subject"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/addSubjectButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Add Subject"
+        app:srcCompat="@drawable/ic_add" />
+
+  </LinearLayout>
 
   <androidx.recyclerview.widget.RecyclerView
       android:id="@+id/subjectRecyclerView"
       android:layout_width="match_parent"
       android:layout_height="0dp"
       android:layout_weight="1" />
-
-  <Button
-      android:id="@+id/subjectReturnButton"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:text="Back to Menu"
-      tools:ignore="HardcodedText" />
 
 </LinearLayout>
