@@ -7,4 +7,20 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="red">#A81717</color>
+    <color name="brand_green">#4FA77F</color>
+    <color name="brand_green_dark">#36A675</color>
+    <color name="brand_green_light">#DDEFE5</color>
+    <color name="app_background">#FAF8F5</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="text_primary">#24382E</color>
+    <color name="text_secondary">#58675F</color>
+    <color name="card_border">#C6DFD0</color>
+    <color name="button_background">#286449</color>
+    <color name="button_text">#FFFFFF</color>
+    <color name="badge_background">#E4F1E9</color>
+    <color name="badge_text">#286449</color>
+    <color name="divider">#E1E9E4</color>
+    <color name="delete_icon">#B44747</color>
+    <color name="status_bar">#286449</color>
 </resources>

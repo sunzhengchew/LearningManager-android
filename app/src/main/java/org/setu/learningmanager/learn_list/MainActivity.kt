@@ -10,7 +10,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
-import org.setu.learningmanager.subject.SubjectAddEditActivity
 import org.setu.learningmanager.subject.SubjectListActivity
 import org.setu.learningmanager.location.StudyLocationMapActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -53,18 +52,10 @@ class MainActivity : AppCompatActivity() {
         val viewSubjectsButton =
             findViewById<Button>(R.id.viewSubjectsButton)
 
-        val addSubjectButton =
-            findViewById<Button>(R.id.addSubjectButton)
 
         viewSubjectsButton.setOnClickListener {
             startActivity(
                 Intent(this, SubjectListActivity::class.java)
-            )
-        }
-
-        addSubjectButton.setOnClickListener {
-            startActivity(
-                Intent(this, SubjectAddEditActivity::class.java)
             )
         }
 

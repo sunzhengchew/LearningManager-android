@@ -13,7 +13,8 @@ import androidx.recyclerview.widget.RecyclerView
 import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
 import org.setu.learningmanager.models.TaskModel
-
+import android.widget.TextView
+import androidx.core.view.isVisible
 class TaskListActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
@@ -87,9 +88,14 @@ class TaskListActivity : AppCompatActivity() {
     }
 
     private fun refreshTasks() {
-        adapter.updateTasks(
-            AppData.store.findTasksBySubject(subjectId)
-        )
+        val tasks = AppData.store.findTasksBySubject(subjectId)
+
+        adapter.updateTasks(tasks)
+
+        recyclerView.isVisible = tasks.isNotEmpty()
+
+        findViewById<TextView>(R.id.taskEmptyText).isVisible =
+            tasks.isEmpty()
     }
 
     private fun editTask(task: TaskModel) {

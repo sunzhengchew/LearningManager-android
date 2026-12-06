@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -8,16 +9,30 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- Title unchanged -->
     <TextView
         android:id="@+id/titleText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/subject_title_background"
         android:padding="12dp"
-        android:textColor="#283593"
+        android:textColor="@color/black"
         android:textSize="22sp"
         android:textStyle="bold"
         tools:text="Network Forensics Report" />
+
+    <TextView
+        android:id="@+id/typeText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/task_background"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:textColor="#286449"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="Assignment" />
 
     <TextView
         android:id="@+id/descriptionText"
@@ -25,28 +40,27 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:ellipsize="end"
+        android:lineSpacingExtra="4dp"
         android:maxLines="3"
-        android:textColor="#424242"
-        android:textSize="16sp"
+        android:textColor="#58675F"
+        android:textSize="15sp"
         tools:text="Analyse the packet capture and document your findings." />
 
     <TextView
         android:id="@+id/deadlineText"
-        android:layout_width="123dp"
-        android:layout_height="26dp"
-        android:layout_marginTop="12dp"
-        android:textColor="#616161"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="#24382E"
         android:textSize="14sp"
-        tools:text="Due: 2026-10-30" />
+        android:textStyle="bold"
+        tools:text="Due: 2026-12-18" />
 
-    <TextView
-        android:id="@+id/typeText"
-        android:layout_width="112dp"
-        android:layout_height="26dp"
-        android:layout_marginTop="12dp"
-        android:textColor="#616161"
-        android:textSize="14sp"
-        tools:text="Exam" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="#E1E9E4" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -57,32 +71,40 @@
 
         <TextView
             android:id="@+id/statusText"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textColor="#283593"
-            android:textSize="14sp"
+            android:background="@drawable/task_background"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:textColor="#286449"
+            android:textSize="13sp"
             android:textStyle="bold"
             tools:text="In progress" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <ImageButton
             android:id="@+id/editButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginEnd="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Edit assignment"
-            android:src="@drawable/ic_edit"
-            tools:ignore="HardcodedText" />
+            android:contentDescription="Edit task"
+            android:padding="12dp"
+            app:srcCompat="@drawable/ic_edit"
+            app:tint="#286449" />
 
         <ImageButton
             android:id="@+id/deleteButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Delete assignment"
-            android:src="@drawable/ic_delete"
-            tools:ignore="HardcodedText" />
+            android:contentDescription="Delete task"
+            android:padding="12dp"
+            app:srcCompat="@drawable/ic_delete"
+            app:tint="#B44747" />
 
     </LinearLayout>
 

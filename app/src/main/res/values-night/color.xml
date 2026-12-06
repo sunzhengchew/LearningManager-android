@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_green">#83CBA5</color>
+    <color name="brand_green_dark">#83CBA5</color>
+    <color name="app_background">#121A16</color>
+    <color name="app_surface">#1D2922</color>
+    <color name="text_primary">#E5EFE8</color>
+    <color name="text_secondary">#B4C4BA</color>
+    <color name="button_background">#83CBA5</color>
+    <color name="button_text">#102B1C</color>
+    <color name="card_border">#40564A</color>
+    <color name="badge_background">#2A4234</color>
+    <color name="badge_text">#A5DFBD</color>
+    <color name="divider">#35483C</color>
+    <color name="delete_icon">#FFB4AB</color>
+    <color name="status_bar">#121A16</color>
+</resources>

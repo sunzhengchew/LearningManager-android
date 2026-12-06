@@ -16,10 +16,10 @@
         android:id="@+id/titleText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="12dp"
         android:background="@drawable/subject_title_background"
-        android:textColor="#283593"
+
+        android:padding="12dp"
+        android:textColor="@color/black"
         android:textSize="22sp"
         android:textStyle="bold"
         tools:text="Cybersecurity" />

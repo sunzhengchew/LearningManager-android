@@ -12,6 +12,8 @@ import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
 import org.setu.learningmanager.models.SubjectModel
 import org.setu.learningmanager.task.TaskListActivity
+import android.widget.TextView
+import androidx.core.view.isVisible
 
 class SubjectListActivity : AppCompatActivity() {
 
@@ -67,9 +69,7 @@ class SubjectListActivity : AppCompatActivity() {
         super.onResume()
 
         if (::adapter.isInitialized) {
-            adapter.updateSubjects(
-                AppData.store.findAllSubject()
-            )
+            refreshSubjects()
         }
     }
 
@@ -81,10 +81,7 @@ class SubjectListActivity : AppCompatActivity() {
 
     private fun deleteSubject(subject: SubjectModel) {
         AppData.store.deleteSubject(subject.id)
-
-        adapter.updateSubjects(
-            AppData.store.findAllSubject()
-        )
+        refreshSubjects()
     }
 
 
@@ -101,5 +98,16 @@ class SubjectListActivity : AppCompatActivity() {
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+    private fun refreshSubjects() {
+        val subjects = AppData.store.findAllSubject()
+
+        adapter.updateSubjects(subjects)
+
+        recyclerView.isVisible = subjects.isNotEmpty()
+
+        findViewById<TextView>(R.id.subjectEmptyText).isVisible =
+            subjects.isEmpty()
     }
 }
