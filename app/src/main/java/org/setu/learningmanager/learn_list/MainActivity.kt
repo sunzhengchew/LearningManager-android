@@ -12,29 +12,23 @@ import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
 import org.setu.learningmanager.subject.SubjectListActivity
 import org.setu.learningmanager.location.StudyLocationMapActivity
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import android.os.SystemClock //for extend the splash screen time
 import org.setu.learningmanager.auth.AuthActivity
 import org.setu.learningmanager.auth.AuthStore
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val splashScreen = installSplashScreen()
+        installSplashScreen()
         super.onCreate(savedInstanceState)
-
+        val splashScreen = installSplashScreen()
+        //No saved login → show AuthActivity.
+        //Saved login exists → continue loading your home screen.
         if (AuthStore(this).currentUserId == null) {
             startActivity(Intent(this, AuthActivity::class.java))
             finish()
             return
         }
-        //No saved login → show AuthActivity.
-        //Saved login exists → continue loading your home screen.
         enableEdgeToEdge()
-        val splashStart = SystemClock.elapsedRealtime()
-
-        splashScreen.setKeepOnScreenCondition {
-            SystemClock.elapsedRealtime() - splashStart < 2000L //splash screen timing
-        }
 
         setContentView(R.layout.activity_main)
         AppData.initialize(this)
