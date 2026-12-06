@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -35,6 +35,18 @@
 
         <activity
             android:name=".task.TaskAddEditActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="org.setu.learningmanager.location.StudyLocationMapActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".location.StudyLocationPickerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".location.StudyLocationAddEditActivity"
             android:exported="false" />
 
     </application>

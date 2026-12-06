@@ -34,4 +34,12 @@
         android:text="Add Subject"
         tools:ignore="HardcodedText" />
 
+    <Button
+        android:id="@+id/studyLocationsButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Study Locations"
+        tools:ignore="HardcodedText" />
+
 </LinearLayout>

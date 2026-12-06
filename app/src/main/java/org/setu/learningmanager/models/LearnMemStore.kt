@@ -5,10 +5,14 @@ import java.io.File
 import java.util.concurrent.atomic.AtomicLong
 
 class LearnMemStore(private val subjectFile: File,
-                    private val taskFile: File) {
+                    private val taskFile: File,
+                    private val locationFile: File)
+{
     private val subjects = ArrayList<SubjectModel>()
     private val tasks = ArrayList<TaskModel>()
+    private val locations = ArrayList<StudyLocationModel>()
     private val lastId = AtomicLong(0L)
+
 
 
     private val gson = GsonBuilder()
@@ -99,12 +103,59 @@ class LearnMemStore(private val subjectFile: File,
         return tasks.filter { it.subjectId == subjectId }
     }
 
+    // Study Location CRUD
+
+    fun createLocation(location: StudyLocationModel) {
+        location.validate()
+        location.id = lastId.incrementAndGet()
+        locations.add(location)
+        save()
+    }
+
+    fun updateLocation(location: StudyLocationModel): Boolean {
+        location.validate()
+
+        val foundLocation = findOneLocation(location.id)
+
+        return if (foundLocation != null) {
+            foundLocation.title = location.title
+            foundLocation.description = location.description
+            foundLocation.x = location.x
+            foundLocation.y = location.y
+            foundLocation.imageUri = location.imageUri
+            save()
+            true
+        } else {
+            false
+        }
+    }
+
+    fun deleteLocation(id: Long): Boolean {
+        val foundLocation = findOneLocation(id) ?: return false
+
+        locations.remove(foundLocation)
+        save()
+        return true
+    }
+
+    fun findAllLocation(): List<StudyLocationModel> {
+        return locations
+    }
+
+    fun findOneLocation(id: Long): StudyLocationModel? {
+        return locations.find { it.id == id }
+    }
+
     private fun save() {
+
         subjectFile.parentFile?.mkdirs()
         subjectFile.writeText(gson.toJson(subjects))
 
         taskFile.parentFile?.mkdirs()
         taskFile.writeText(gson.toJson(tasks))
+
+        locationFile.parentFile?.mkdirs()
+        locationFile.writeText(gson.toJson(locations))
     }
 
     private fun load() {
@@ -128,10 +179,22 @@ class LearnMemStore(private val subjectFile: File,
             tasks.addAll(loaded)
         }
 
+        if (locationFile.exists()) {
+            val type = object : TypeToken<ArrayList<StudyLocationModel>>() {}.type
+
+            val loaded: ArrayList<StudyLocationModel> =
+                gson.fromJson(locationFile.readText(), type) ?: arrayListOf()
+
+            locations.clear()
+            locations.addAll(loaded)
+        }
+
         val highestSubjectId = subjects.maxOfOrNull { it.id } ?: 0L
         val highestTaskId = tasks.maxOfOrNull { it.id } ?: 0L
+        val highestLocationId = locations.maxOfOrNull { it.id } ?: 0L
 
-        lastId.set(maxOf(highestSubjectId, highestTaskId))
+
+        lastId.set(maxOf(highestSubjectId, highestTaskId,highestLocationId))
     }
 
 }

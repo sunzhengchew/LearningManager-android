@@ -14,7 +14,8 @@ object AppData {
 
         val subjectFile = File(context.filesDir, "subjects.json")
         val taskFile = File(context.filesDir, "tasks.json")
+        val locationFile = File(context.filesDir, "study_locations.json")
 
-        store = LearnMemStore(subjectFile, taskFile)
+        store = LearnMemStore(subjectFile, taskFile, locationFile)
     }
 }
