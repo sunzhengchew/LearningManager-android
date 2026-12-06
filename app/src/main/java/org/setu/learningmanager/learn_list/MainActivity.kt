@@ -12,14 +12,14 @@ import org.setu.learningmanager.AppData
 import org.setu.learningmanager.R
 import org.setu.learningmanager.subject.SubjectAddEditActivity
 import org.setu.learningmanager.subject.SubjectListActivity
-
+import org.setu.learningmanager.location.StudyLocationMapActivity
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-
+        AppData.initialize(this)
         val root = findViewById<View>(R.id.main)
 
         val leftPadding = root.paddingLeft
@@ -58,6 +58,12 @@ class MainActivity : AppCompatActivity() {
                 Intent(this, SubjectAddEditActivity::class.java)
             )
         }
-        AppData.initialize(this)
+
+        findViewById<Button>(R.id.studyLocationsButton)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, StudyLocationMapActivity::class.java)
+                )
+            }
     }
 }
